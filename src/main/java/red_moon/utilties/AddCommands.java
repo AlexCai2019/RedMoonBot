@@ -46,21 +46,21 @@ public final class AddCommands
 							.setDescriptionLocalizations(getTranslation("commands.mute.args.unit.description"))
 							.addChoices(
 								new Command.Choice("Millisecond", "millisecond")
-									.setNameLocalizations(getTranslation("commands.mute.args.options.millisecond")),
+									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.millisecond")),
 								new Command.Choice("Second", "second")
-									.setNameLocalizations(getTranslation("commands.mute.args.options.second")),
+									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.second")),
 								new Command.Choice("Minute", "minute")
-									.setNameLocalizations(getTranslation("commands.mute.args.options.minute")),
+									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.minute")),
 								new Command.Choice("Quarter", "quarter")
-									.setNameLocalizations(getTranslation("commands.mute.args.options.quarter")),
+									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.quarter")),
 								new Command.Choice("Hour", "hour")
-									.setNameLocalizations(getTranslation("commands.mute.args.options.hour")),
+									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.hour")),
 								new Command.Choice("Double Hour", "double_hour")
-									.setNameLocalizations(getTranslation("commands.mute.args.options.double_hour")),
+									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.double_hour")),
 								new Command.Choice("Day", "day")
-									.setNameLocalizations(getTranslation("commands.mute.args.options.day")),
+									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.day")),
 								new Command.Choice("Week", "week")
-									.setNameLocalizations(getTranslation("commands.mute.args.options.week"))),
+									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.week"))),
 						new OptionData(OptionType.STRING, MuteCommand.ARG_REASON, "Reason of mute", false, false)
 							.setNameLocalizations(getTranslation("commands.mute.args.reason.name"))
 							.setDescriptionLocalizations(getTranslation("commands.mute.args.reason.description"))),
