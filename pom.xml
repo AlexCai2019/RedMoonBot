@@ -8,6 +8,17 @@
     <artifactId>RedMoonBot</artifactId>
     <version>1.0</version>
 
+    <name>Red Moon Bot</name>
+    <url>https://github.com/AlexCai2019/RedMoonBot</url>
+
+    <licenses>
+        <license>
+            <name>GNU General Public License v3.0</name>
+            <url>https://github.com/AlexCai2019/RedMoonBot/blob/main/LICENSE</url>
+            <distribution>manual</distribution>
+        </license>
+    </licenses>
+
     <developers>
         <developer>
             <name>Alex Cai</name>
