@@ -8,6 +8,7 @@ import net.dv8tion.jda.api.interactions.commands.OptionType;
 import net.dv8tion.jda.api.interactions.commands.build.CommandData;
 import net.dv8tion.jda.api.interactions.commands.build.Commands;
 import net.dv8tion.jda.api.interactions.commands.build.OptionData;
+import red_moon.commands.ICommand;
 import red_moon.commands.MuteCommand;
 
 import static net.dv8tion.jda.api.interactions.DiscordLocale.CHINESE_TAIWAN;
@@ -19,6 +20,7 @@ public class AddCommands
 	{
 		return new CommandData[]
 		{
+			Commands.slash(ICommand.NAME_INVITE, "Discord invite link"),
 			Commands.slash(MuteCommand.NAME_MUTE, "Mute a member") //禁言
 					.setDefaultPermissions(DefaultMemberPermissions.enabledFor(Permission.MODERATE_MEMBERS))
 					.setContexts(InteractionContextType.GUILD)
@@ -71,7 +73,10 @@ public class AddCommands
 							.setNameLocalization(CHINESE_TAIWAN, JsonHandle.translate(CHINESE_TAIWAN, "commands.mute.args.reason.name"))
 							.setNameLocalization(JAPANESE, JsonHandle.translate(JAPANESE, "commands.mute.args.reason.name"))
 							.setDescriptionLocalization(CHINESE_TAIWAN, JsonHandle.translate(CHINESE_TAIWAN, "commands.mute.args.reason.description"))
-							.setDescriptionLocalization(JAPANESE, JsonHandle.translate(JAPANESE, "commands.mute.args.reason.description")))
+							.setDescriptionLocalization(JAPANESE, JsonHandle.translate(JAPANESE, "commands.mute.args.reason.description"))),
+
+			Commands.slash(ICommand.NAME_SHUTDOWN, "Shut down this bot")
+					.setDefaultPermissions(DefaultMemberPermissions.enabledFor(Permission.ADMINISTRATOR))
 		};
 	}
 }

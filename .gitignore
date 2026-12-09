@@ -1,3 +1,6 @@
+src/main/resources/config.properties
+
+### Built-in ###
 target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/

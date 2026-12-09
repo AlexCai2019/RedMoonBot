@@ -17,11 +17,10 @@ public final class JsonHandle
 
 	static
 	{
-		en_us = new JSONObject(FileHandle.buildJsonStringFromFile("lang/en_us.json"));
-		JSONObject zh_tw = new JSONObject(FileHandle.buildJsonStringFromFile("lang/zh_tw.json"));
-		JSONObject ja = new JSONObject(FileHandle.buildJsonStringFromFile("lang/ja.json"));
-
-		translation = Map.of(DiscordLocale.CHINESE_TAIWAN, zh_tw, DiscordLocale.JAPANESE, ja); //存成map
+		translation = Map.of(
+				DiscordLocale.ENGLISH_US, en_us = new JSONObject(FileHandle.buildJsonStringFromFile("lang/en-US.json")),
+				DiscordLocale.CHINESE_TAIWAN, new JSONObject(FileHandle.buildJsonStringFromFile("lang/zh-TW.json")),
+				DiscordLocale.JAPANESE, new JSONObject(FileHandle.buildJsonStringFromFile("lang/ja.json"))); //存成map
 	}
 
 	public static String translate(DiscordLocale lang, String key)
