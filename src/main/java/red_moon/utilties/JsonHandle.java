@@ -3,6 +3,7 @@ package red_moon.utilties;
 import net.dv8tion.jda.api.interactions.DiscordLocale;
 import org.json.JSONObject;
 
+import java.util.HashMap;
 import java.util.Map;
 
 public final class JsonHandle
@@ -12,16 +13,21 @@ public final class JsonHandle
 		throw new AssertionError("You shall not access!");
 	}
 
-	private static final Map<DiscordLocale, JSONObject> translation;
+	static DiscordLocale[] LANGUAGES =
+	{
+		DiscordLocale.CHINESE_TAIWAN, //繁體中文
+		DiscordLocale.ENGLISH_UK, //英式英文
+		DiscordLocale.ENGLISH_US, //美式英文
+		DiscordLocale.JAPANESE //日文
+	};
+	private static final Map<DiscordLocale, JSONObject> translation = new HashMap<>();
 	private static final JSONObject en_us;
 
 	static
 	{
-		translation = Map.of(
-				DiscordLocale.CHINESE_TAIWAN, new JSONObject(FileHandle.buildJsonStringFromFile("lang/zh-TW.json")),
-				DiscordLocale.ENGLISH_UK, new JSONObject(FileHandle.buildJsonStringFromFile("lang/en-GB.json")),
-				DiscordLocale.ENGLISH_US, en_us = new JSONObject(FileHandle.buildJsonStringFromFile("lang/en-US.json")),
-				DiscordLocale.JAPANESE, new JSONObject(FileHandle.buildJsonStringFromFile("lang/ja.json"))); //存成map
+		for (DiscordLocale lang : LANGUAGES) //每一種語言都去找
+			translation.put(lang, new JSONObject(FileHandle.buildJsonStringFromFile("lang/" + lang.getLocale() + ".json"))); //存成map
+		en_us = translation.getOrDefault(DiscordLocale.ENGLISH_US, new JSONObject()); //en_us是預設 但找不到就變成空的
 	}
 
 	public static String translate(DiscordLocale lang, String key)
