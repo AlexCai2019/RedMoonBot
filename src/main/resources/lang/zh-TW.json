@@ -1,4 +1,6 @@
 {
+	"commands.invite.name": "邀請",
+	"commands.invite.description": "Discord伺服器邀請連結",
 	"commands.mute.name": "禁言",
 	"commands.mute.description": "禁止使用者發言",
 	"commands.mute.args.target.name": "目標",

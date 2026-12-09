@@ -26,7 +26,9 @@ public final class AddCommands
 	{
 		return new CommandData[]
 		{
-			Commands.slash(ICommand.NAME_INVITE, "Discord invite link"),
+			Commands.slash(ICommand.NAME_INVITE, "Discord server invite link")
+					.setNameLocalizations(getTranslation("commands.invite.name"))
+					.setDescriptionLocalizations(getTranslation("commands.invite.description")),
 			Commands.slash(MuteCommand.NAME_MUTE, "Mute a member") //禁言
 					.setDefaultPermissions(DefaultMemberPermissions.enabledFor(Permission.MODERATE_MEMBERS))
 					.setContexts(InteractionContextType.GUILD)

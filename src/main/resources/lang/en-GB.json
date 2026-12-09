@@ -1,4 +1,6 @@
 {
+	"commands.invite.name": "invite",
+	"commands.invite.description": "Discord server invite link",
 	"commands.mute.name": "mute",
 	"commands.mute.description": "Mute a member",
 	"commands.mute.args.target.name": "target",
