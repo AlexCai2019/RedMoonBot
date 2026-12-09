@@ -14,8 +14,13 @@ import red_moon.commands.MuteCommand;
 import static net.dv8tion.jda.api.interactions.DiscordLocale.CHINESE_TAIWAN;
 import static net.dv8tion.jda.api.interactions.DiscordLocale.JAPANESE;
 
-public class AddCommands
+public final class AddCommands
 {
+	private AddCommands()
+	{
+		throw new AssertionError("You shall not access!");
+	}
+
 	public static CommandData[] commandData()
 	{
 		return new CommandData[]

@@ -1,16 +1,22 @@
 package red_moon.events;
 
+import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import red_moon.commands.ICommand;
 import red_moon.commands.MuteCommand;
+import red_moon.utilties.Constants;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class CommandEvent extends ListenerAdapter
 {
+	private static final Logger logger = LoggerFactory.getLogger(CommandEvent.class);
+
 	private final Map<String, ICommand> commands = HashMap.newHashMap(3);
 
 	public CommandEvent()
@@ -19,7 +25,7 @@ public class CommandEvent extends ListenerAdapter
 		commands.put(MuteCommand.NAME_MUTE, new MuteCommand());
 		commands.put(ICommand.NAME_SHUTDOWN, event ->
 		{
-			if (event.getUser().getIdLong() == 355953951469731842L)
+			if (event.getUser().getIdLong() == Constants.AC_ID)
 				event.reply("Bye").queue(hook -> hook.getJDA().shutdown());
 			else
 				event.reply("You can't do this!").setEphemeral(true).queue();
@@ -29,6 +35,9 @@ public class CommandEvent extends ListenerAdapter
 	@Override
 	public void onSlashCommandInteraction(@NotNull SlashCommandInteractionEvent event)
 	{
-		commands.getOrDefault(event.getName(), _ -> {}).commandProcess(event);
+		String commandName = event.getName();
+		commands.getOrDefault(commandName, _ -> {}).commandProcess(event);
+		User user = event.getUser();
+		logger.info("{}({}) /{} {} {}", user.getName(), user.getId(), commandName, event.getSubcommandName(), event.getOptions());
 	}
 }
