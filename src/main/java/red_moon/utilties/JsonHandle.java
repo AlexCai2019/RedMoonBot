@@ -18,8 +18,9 @@ public final class JsonHandle
 	static
 	{
 		translation = Map.of(
-				DiscordLocale.ENGLISH_US, en_us = new JSONObject(FileHandle.buildJsonStringFromFile("lang/en-US.json")),
 				DiscordLocale.CHINESE_TAIWAN, new JSONObject(FileHandle.buildJsonStringFromFile("lang/zh-TW.json")),
+				DiscordLocale.ENGLISH_UK, new JSONObject(FileHandle.buildJsonStringFromFile("lang/en-GB.json")),
+				DiscordLocale.ENGLISH_US, en_us = new JSONObject(FileHandle.buildJsonStringFromFile("lang/en-US.json")),
 				DiscordLocale.JAPANESE, new JSONObject(FileHandle.buildJsonStringFromFile("lang/ja.json"))); //存成map
 	}
 

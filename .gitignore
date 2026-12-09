@@ -1,4 +1,4 @@
-src/main/resources/config.properties
+config.properties
 
 ### Built-in ###
 target/
