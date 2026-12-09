@@ -1,4 +1,5 @@
 config.properties
+out/
 
 ### Built-in ###
 target/

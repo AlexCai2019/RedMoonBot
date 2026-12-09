@@ -6,9 +6,29 @@
 
     <groupId>me.ac</groupId>
     <artifactId>RedMoonBot</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0</version>
+
+    <developers>
+        <developer>
+            <name>Alex Cai</name>
+            <email>alexcai910630@gmail.com</email>
+            <url>https://github.com/AlexCai2019</url>
+            <timezone>8</timezone>
+            <roles>
+                <role>Project Manager</role>
+                <role>Main Developer</role>
+            </roles>
+        </developer>
+    </developers>
 
     <dependencies>
+        <!-- https://mvnrepository.com/artifact/ch.qos.logback/logback-classic -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.6.8</version>
+            <scope>compile</scope>
+        </dependency>
         <!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-simple -->
         <dependency>
             <groupId>org.slf4j</groupId>
