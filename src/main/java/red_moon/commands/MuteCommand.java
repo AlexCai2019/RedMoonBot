@@ -5,7 +5,6 @@ import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.interactions.DiscordLocale;
 import net.dv8tion.jda.api.interactions.commands.OptionMapping;
-import net.dv8tion.jda.api.utils.TimeUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import red_moon.utilties.JsonHandle;
@@ -84,16 +83,16 @@ public class MuteCommand implements ICommand
 		}
 
 		String unitTranslation = JsonHandle.translate(locale, "commands.mute.args.unit.options." + unit);
-		long unmuteTime = TimeUtil.getDiscordTimestamp(System.currentTimeMillis() + durationMillis);
+		long unmuteUnixTime = (System.currentTimeMillis() + durationMillis) / 1000; //毫秒轉成秒
 
 		String reason = event.getOption(ARG_REASON, OptionMapping::getAsString); //理由
 		if (reason == null) //沒有理由
-			event.reply(JsonHandle.translate(locale, "commands.mute.success.without_reason", mention, duration, unitTranslation, unmuteTime)).queue();
+			event.reply(JsonHandle.translate(locale, "commands.mute.success.without_reason", mention, duration, unitTranslation, unmuteUnixTime)).queue();
 		else //有理由
-			event.reply(JsonHandle.translate(locale, "commands.mute.success.with_reason", mention, duration, unitTranslation, unmuteTime, reason)).queue();
+			event.reply(JsonHandle.translate(locale, "commands.mute.success.with_reason", mention, duration, unitTranslation, unmuteUnixTime, reason)).queue();
 
 		target.timeoutFor(Duration.ofMillis(durationMillis)).reason(reason).queue(); //執行禁言
 
-		logger.info("{}({}) muted {} for {} until {} because {}", member.getUser().getName(), member.getId(), mention, unitTranslation, unmuteTime, reason);
+		logger.info("{}({}) muted {} for {} until {} because {}", member.getUser().getName(), member.getId(), mention, unitTranslation, unmuteUnixTime, reason);
 	}
 }

@@ -23,5 +23,5 @@
 	"commands.mute.fail.not_positive": "輸入的時間必須是正數，但 %f 不是正數。",
 	"commands.mute.fail.too_long": "輸入的時間不可超過 %d 天。",
 	"commands.mute.success.without_reason": "%s 被禁言了 %s %s，直到 <t:%d> 為止。",
-	"commands.mute.success.with_reason": "%s 被禁言了 %s %s，直到 <t:%d> 為止。理由：%s"
+	"commands.mute.success.with_reason": "%s 被禁言了 %s %s，直到 <t:%d> 為止。\n理由：%s"
 }

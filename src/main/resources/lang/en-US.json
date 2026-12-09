@@ -1,5 +1,5 @@
 {
-	"commands.mute.name": "Mute",
+	"commands.mute.name": "mute",
 	"commands.mute.description": "Mute a member",
 	"commands.mute.args.target.name": "target",
 	"commands.mute.args.target.description": "Target member that is going to be muted",
@@ -23,5 +23,5 @@
 	"commands.mute.fail.not_positive": "Inputted duration must be positive, but %f isn't positive.",
 	"commands.mute.fail.too_long": "Can't input more that %d days.",
 	"commands.mute.success.without_reason": "%s was muted for %s %s, until <t:%d>.",
-	"commands.mute.success.with_reason": "%s was muted for %s %s, until <t:%d>. reason: %s"
+	"commands.mute.success.with_reason": "%s was muted for %s %s, until <t:%d>.\nReason: %s"
 }
