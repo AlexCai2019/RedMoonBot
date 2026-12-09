@@ -15,13 +15,14 @@ public final class JsonHandle
 
 	static DiscordLocale[] LANGUAGES =
 	{
+		DiscordLocale.CHINESE_CHINA, //簡體中文
 		DiscordLocale.CHINESE_TAIWAN, //繁體中文
 		DiscordLocale.ENGLISH_UK, //英式英文
 		DiscordLocale.ENGLISH_US, //美式英文
 		DiscordLocale.JAPANESE //日文
 	};
 	private static final Map<DiscordLocale, JSONObject> translation = new HashMap<>();
-	private static final JSONObject en_us;
+	private static final JSONObject en_us; //作為預設
 
 	static
 	{
