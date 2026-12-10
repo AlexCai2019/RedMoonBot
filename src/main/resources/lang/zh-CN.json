@@ -54,6 +54,7 @@
 	"commands.birthday.subcommands.set.fail.wrong_date": "日期应介于 1 到 31 之间，但 %d 超出了范围。",
 	"commands.birthday.subcommands.set.fail.wrong_date_in_month": "%s 没有 %s。",
 	"commands.birthday.subcommands.set.success": "你将生日设置为 %s%s。",
+	"commands.birthday.subcommands.delete.success": "生日已删除。",
 	"commands.invite.name": "邀请",
 	"commands.invite.description": "Discord服务器邀请链接",
 	"commands.mute.name": "禁言",

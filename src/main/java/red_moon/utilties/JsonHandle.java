@@ -5,6 +5,7 @@ import org.json.JSONObject;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Set;
 
 public final class JsonHandle
 {
@@ -13,28 +14,24 @@ public final class JsonHandle
 		throw new AssertionError("You shall not access!");
 	}
 
-	private static final DiscordLocale[] LANGUAGES =
-	{
-		DiscordLocale.CHINESE_CHINA, //簡體中文
-		DiscordLocale.CHINESE_TAIWAN, //繁體中文
-		DiscordLocale.ENGLISH_UK, //英式英文
-		DiscordLocale.ENGLISH_US, //美式英文
-		DiscordLocale.GERMAN, //德文
-		DiscordLocale.JAPANESE //日文
-	};
 	private static final Map<DiscordLocale, JSONObject> translation = new EnumMap<>(DiscordLocale.class);
-	private static final JSONObject en_us; //作為預設
+	private static final Set<Map.Entry<DiscordLocale, JSONObject>> translationEntries;
+	private static final JSONObject en_us = new JSONObject(FileHandle.buildJsonStringFromFile("lang/en-US.json")); //作為預設
 
-	//cache
-	private static DiscordLocale previousLang;
-	private static JSONObject previousJson;
+	//cache 預設是en_us
+	private static DiscordLocale previousLang = DiscordLocale.ENGLISH_US;
+	private static JSONObject previousJson = en_us;
 
 	static
 	{
-		for (DiscordLocale lang : LANGUAGES) //每一種語言都去找
-			translation.put(lang, new JSONObject(FileHandle.buildJsonStringFromFile("lang/" + lang.getLocale() + ".json"))); //存成map
-		previousJson = en_us = translation.getOrDefault(DiscordLocale.ENGLISH_US, new JSONObject()); //en_us是預設 但找不到就變成空的
-		previousLang = DiscordLocale.ENGLISH_US;
+		//存成map
+		translation.put(DiscordLocale.CHINESE_CHINA, new JSONObject(FileHandle.buildJsonStringFromFile("lang/zh-CN.json")));
+		translation.put(DiscordLocale.CHINESE_TAIWAN, new JSONObject(FileHandle.buildJsonStringFromFile("lang/zh-TW.json")));
+		translation.put(DiscordLocale.ENGLISH_UK, new JSONObject(FileHandle.buildJsonStringFromFile("lang/en-GB.json")));
+		translation.put(DiscordLocale.ENGLISH_US, en_us);
+		translation.put(DiscordLocale.GERMAN, new JSONObject(FileHandle.buildJsonStringFromFile("lang/de.json")));
+		translation.put(DiscordLocale.JAPANESE, new JSONObject(FileHandle.buildJsonStringFromFile("lang/ja.json")));
+		translationEntries = translation.entrySet();
 	}
 
 	public static String translate(DiscordLocale lang, String key)
@@ -54,7 +51,7 @@ public final class JsonHandle
 	static Map<DiscordLocale, String> getLocalizations(String key)
 	{
 		Map<DiscordLocale, String> localizations = new EnumMap<>(DiscordLocale.class); //要回傳的map
-		for (Map.Entry<DiscordLocale, JSONObject> entry : translation.entrySet()) //走訪所有語言
+		for (Map.Entry<DiscordLocale, JSONObject> entry : translationEntries) //走訪所有語言
 			localizations.put(entry.getKey(), entry.getValue().optString(key, "")); //去json尋找key
 		return localizations; //回傳
 	}

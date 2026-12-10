@@ -54,6 +54,7 @@
 	"commands.birthday.subcommands.set.fail.wrong_date": "Date should be between 1 and 31, but %d is out of range.",
 	"commands.birthday.subcommands.set.fail.wrong_date_in_month": "There is no %2$s in %1$s.",
 	"commands.birthday.subcommands.set.success": "You set your birthday on %2$s %1$s.",
+	"commands.birthday.subcommands.delete.success": "Birthday was deleted.",
 	"commands.invite.name": "invite",
 	"commands.invite.description": "Discord server invite link",
 	"commands.mute.name": "mute",

@@ -72,7 +72,7 @@ public class MuteCommand implements ICommand
 
 		if (durationMillis <= 0) //不能負時間
 		{
-			event.reply(JsonHandle.translate(locale, "commands.mute.fail.not_positive")).setEphemeral(true).queue();
+			event.reply(JsonHandle.translate(locale, "commands.mute.fail.not_positive", duration)).setEphemeral(true).queue();
 			return;
 		}
 

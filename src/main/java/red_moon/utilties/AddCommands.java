@@ -62,7 +62,8 @@ public final class AddCommands
 												.setNameLocalizations(JsonHandle.getLocalizations("commands.birthday.subcommands.set.options.month.choices.12"))),
 								new OptionData(OptionType.INTEGER, BirthdayCommand.ARG_DATE, "Your birth date", true, true)
 									.setNameLocalizations(JsonHandle.getLocalizations("commands.birthday.subcommands.set.options.date.name"))
-									.setDescriptionLocalizations(JsonHandle.getLocalizations("commands.birthday.subcommands.set.options.date.description")))
+									.setDescriptionLocalizations(JsonHandle.getLocalizations("commands.birthday.subcommands.set.options.date.description"))),
+					new SubcommandData(BirthdayCommand.SUBCOMMAND_DELETE, "Delete your birthday")
 			),
 			Commands.slash(ICommand.NAME_INVITE, "Discord server invite link")
 					.setNameLocalizations(JsonHandle.getLocalizations("commands.invite.name"))
