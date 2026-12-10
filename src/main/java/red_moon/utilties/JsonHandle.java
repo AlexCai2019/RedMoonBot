@@ -3,7 +3,7 @@ package red_moon.utilties;
 import net.dv8tion.jda.api.interactions.DiscordLocale;
 import org.json.JSONObject;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 public final class JsonHandle
@@ -19,9 +19,10 @@ public final class JsonHandle
 		DiscordLocale.CHINESE_TAIWAN, //繁體中文
 		DiscordLocale.ENGLISH_UK, //英式英文
 		DiscordLocale.ENGLISH_US, //美式英文
+		DiscordLocale.GERMAN, //德文
 		DiscordLocale.JAPANESE //日文
 	};
-	private static final Map<DiscordLocale, JSONObject> translation = new HashMap<>();
+	private static final Map<DiscordLocale, JSONObject> translation = new EnumMap<>(DiscordLocale.class);
 	private static final JSONObject en_us; //作為預設
 
 	static

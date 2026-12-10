@@ -12,7 +12,7 @@ import net.dv8tion.jda.api.interactions.commands.build.OptionData;
 import red_moon.commands.ICommand;
 import red_moon.commands.MuteCommand;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 public final class AddCommands
@@ -72,7 +72,7 @@ public final class AddCommands
 
 	private static Map<DiscordLocale, String> getTranslation(String key)
 	{
-		Map<DiscordLocale, String> translation = new HashMap<>(); //要回傳的map
+		Map<DiscordLocale, String> translation = new EnumMap<>(DiscordLocale.class); //要回傳的map
 		for (DiscordLocale lang : JsonHandle.LANGUAGES) //走訪所有語言
 			translation.put(lang, JsonHandle.translate(lang, key)); //去json尋找key
 		return translation; //回傳
