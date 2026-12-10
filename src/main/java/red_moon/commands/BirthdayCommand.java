@@ -3,7 +3,10 @@ package red_moon.commands;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.interactions.DiscordLocale;
 import net.dv8tion.jda.api.interactions.commands.OptionMapping;
+import red_moon.utilties.DatabaseHandle;
 import red_moon.utilties.JsonHandle;
+
+import java.time.LocalDate;
 
 public class BirthdayCommand implements ICommand
 {
@@ -15,7 +18,10 @@ public class BirthdayCommand implements ICommand
 
 	private final ICommand setSubcommand = new SetSubcommand();
 	private final ICommand deleteSubcommand = event ->
-			event.reply(JsonHandle.translate(event.getUserLocale(), "commands.birthday.subcommands.delete.success")).queue();
+	{
+		event.reply(JsonHandle.translate(event.getUserLocale(), "commands.birthday.subcommands.delete.success")).queue();
+		DatabaseHandle.writeBirthday(event.getUser().getIdLong(), null); //讓資料庫忘記它
+	};
 
 	@Override
 	public void commandProcess(SlashCommandInteractionEvent event)
@@ -60,9 +66,11 @@ public class BirthdayCommand implements ICommand
 				return;
 			}
 
+			//成功
 			event.reply(JsonHandle.translate(locale, "commands.birthday.subcommands.set.success",
 					JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.month.choices." + month),
 					JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.date.choices." + date))).queue();
+			DatabaseHandle.writeBirthday(event.getUser().getIdLong(), LocalDate.of(2000, month, date)); //讓資料庫記得它 年份固定為2000 這樣可以處理2/29
 		}
 	}
 }
