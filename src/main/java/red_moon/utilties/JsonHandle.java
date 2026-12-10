@@ -25,20 +25,29 @@ public final class JsonHandle
 	private static final Map<DiscordLocale, JSONObject> translation = new EnumMap<>(DiscordLocale.class);
 	private static final JSONObject en_us; //作為預設
 
+	//cache
+	private static DiscordLocale previousLang;
+	private static JSONObject previousJson;
+
 	static
 	{
 		for (DiscordLocale lang : LANGUAGES) //每一種語言都去找
 			translation.put(lang, new JSONObject(FileHandle.buildJsonStringFromFile("lang/" + lang.getLocale() + ".json"))); //存成map
-		en_us = translation.getOrDefault(DiscordLocale.ENGLISH_US, new JSONObject()); //en_us是預設 但找不到就變成空的
+		previousJson = en_us = translation.getOrDefault(DiscordLocale.ENGLISH_US, new JSONObject()); //en_us是預設 但找不到就變成空的
+		previousLang = DiscordLocale.ENGLISH_US;
 	}
 
 	public static String translate(DiscordLocale lang, String key)
 	{
-		return translation.getOrDefault(lang, en_us).optString(key, ""); //取得翻譯obj 再取得value
+		if (lang != previousLang) //使用者變了
+			previousJson = translation.getOrDefault(previousLang = lang, en_us); //更新cache
+		return previousJson.optString(key, ""); //取得翻譯obj內的value
 	}
 
 	public static String translate(DiscordLocale lang, String key, Object... withs)
 	{
-		return translation.getOrDefault(lang, en_us).optString(key, "").formatted(withs); //取得翻譯obj 再取得value 最後format
+		if (lang != previousLang) //使用者變了
+			previousJson = translation.getOrDefault(previousLang = lang, en_us); //更新cache
+		return previousJson.optString(key, "").formatted(withs); //取得翻譯obj內的value 然後format
 	}
 }

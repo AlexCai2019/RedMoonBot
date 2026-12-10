@@ -9,6 +9,8 @@ import net.dv8tion.jda.api.interactions.commands.OptionType;
 import net.dv8tion.jda.api.interactions.commands.build.CommandData;
 import net.dv8tion.jda.api.interactions.commands.build.Commands;
 import net.dv8tion.jda.api.interactions.commands.build.OptionData;
+import net.dv8tion.jda.api.interactions.commands.build.SubcommandData;
+import red_moon.commands.BirthdayCommand;
 import red_moon.commands.ICommand;
 import red_moon.commands.MuteCommand;
 
@@ -26,6 +28,46 @@ public final class AddCommands
 	{
 		return new CommandData[]
 		{
+			Commands.slash(BirthdayCommand.NAME_BIRTHDAY, "Make bot remember your birthday")
+					.setNameLocalizations(getTranslation("commands.birthday.name"))
+					.setDescriptionLocalizations(getTranslation("commands.birthday.description"))
+					.addSubcommands(
+						new SubcommandData(BirthdayCommand.SUBCOMMAND_SET, "Set your birthday")
+							.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.name"))
+							.setDescriptionLocalizations(getTranslation("commands.birthday.subcommands.set.description"))
+							.addOptions(
+								new OptionData(OptionType.INTEGER, BirthdayCommand.ARG_MONTH, "Your birth month", true, false)
+									.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.name"))
+									.setDescriptionLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.description"))
+										.addChoices(
+											new Command.Choice("January", 1L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.1")),
+											new Command.Choice("February", 2L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.2")),
+											new Command.Choice("March", 3L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.3")),
+											new Command.Choice("April", 4L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.4")),
+											new Command.Choice("May", 5L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.5")),
+											new Command.Choice("June", 6L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.6")),
+											new Command.Choice("July", 7L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.7")),
+											new Command.Choice("August", 8L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.8")),
+											new Command.Choice("September", 9L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.9")),
+											new Command.Choice("October", 10L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.10")),
+											new Command.Choice("November", 11L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.11")),
+											new Command.Choice("December", 12L)
+												.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.month.12"))),
+								new OptionData(OptionType.INTEGER, BirthdayCommand.ARG_DATE, "Your birth date", true, true)
+									.setNameLocalizations(getTranslation("commands.birthday.subcommands.set.args.date.name"))
+									.setDescriptionLocalizations(getTranslation("commands.birthday.subcommands.set.args.date.description")))
+			),
 			Commands.slash(ICommand.NAME_INVITE, "Discord server invite link")
 					.setNameLocalizations(getTranslation("commands.invite.name"))
 					.setDescriptionLocalizations(getTranslation("commands.invite.description")),
@@ -45,21 +87,21 @@ public final class AddCommands
 							.setNameLocalizations(getTranslation("commands.mute.args.unit.name"))
 							.setDescriptionLocalizations(getTranslation("commands.mute.args.unit.description"))
 							.addChoices(
-								new Command.Choice("Millisecond", "millisecond")
+								new Command.Choice("millisecond", "millisecond")
 									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.millisecond")),
-								new Command.Choice("Second", "second")
+								new Command.Choice("second", "second")
 									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.second")),
-								new Command.Choice("Minute", "minute")
+								new Command.Choice("minute", "minute")
 									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.minute")),
-								new Command.Choice("Quarter", "quarter")
+								new Command.Choice("quarter", "quarter")
 									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.quarter")),
-								new Command.Choice("Hour", "hour")
+								new Command.Choice("hour", "hour")
 									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.hour")),
-								new Command.Choice("Double Hour", "double_hour")
+								new Command.Choice("double Hour", "double_hour")
 									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.double_hour")),
-								new Command.Choice("Day", "day")
+								new Command.Choice("day", "day")
 									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.day")),
-								new Command.Choice("Week", "week")
+								new Command.Choice("week", "week")
 									.setNameLocalizations(getTranslation("commands.mute.args.unit.options.week"))),
 						new OptionData(OptionType.STRING, MuteCommand.ARG_REASON, "Reason of mute", false, false)
 							.setNameLocalizations(getTranslation("commands.mute.args.reason.name"))
