@@ -13,7 +13,7 @@ public final class JsonHandle
 		throw new AssertionError("You shall not access!");
 	}
 
-	static DiscordLocale[] LANGUAGES =
+	private static final DiscordLocale[] LANGUAGES =
 	{
 		DiscordLocale.CHINESE_CHINA, //簡體中文
 		DiscordLocale.CHINESE_TAIWAN, //繁體中文
@@ -49,5 +49,13 @@ public final class JsonHandle
 		if (lang != previousLang) //使用者變了
 			previousJson = translation.getOrDefault(previousLang = lang, en_us); //更新cache
 		return previousJson.optString(key, "").formatted(withs); //取得翻譯obj內的value 然後format
+	}
+
+	static Map<DiscordLocale, String> getLocalizations(String key)
+	{
+		Map<DiscordLocale, String> localizations = new EnumMap<>(DiscordLocale.class); //要回傳的map
+		for (Map.Entry<DiscordLocale, JSONObject> entry : translation.entrySet()) //走訪所有語言
+			localizations.put(entry.getKey(), entry.getValue().optString(key, "")); //去json尋找key
+		return localizations; //回傳
 	}
 }

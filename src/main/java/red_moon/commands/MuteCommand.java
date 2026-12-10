@@ -82,7 +82,7 @@ public class MuteCommand implements ICommand
 			return;
 		}
 
-		String unitTranslation = JsonHandle.translate(locale, "commands.mute.args.unit.options." + unit);
+		String unitTranslation = JsonHandle.translate(locale, "commands.mute.options.unit.options." + unit);
 		long unmuteUnixTime = (System.currentTimeMillis() + durationMillis) / 1000; //毫秒轉成秒
 
 		String reason = event.getOption(ARG_REASON, OptionMapping::getAsString); //理由

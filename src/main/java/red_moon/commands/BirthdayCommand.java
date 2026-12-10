@@ -41,13 +41,13 @@ public class BirthdayCommand implements ICommand
 		})
 		{
 			event.reply(JsonHandle.translate(locale, "commands.birthday.subcommands.set.fail.wrong_date_in_month",
-					JsonHandle.translate(locale, "commands.birthday.subcommands.set.args.month." + month),
-					JsonHandle.translate(locale, "commands.birthday.subcommands.set.args.date." + date))).setEphemeral(true).queue();
+					JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.month.choices." + month),
+					JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.date.choices." + date))).setEphemeral(true).queue();
 			return;
 		}
 
 		event.reply(JsonHandle.translate(locale, "commands.birthday.subcommands.set.success",
-				JsonHandle.translate(locale, "commands.birthday.subcommands.set.args.month." + month),
-				JsonHandle.translate(locale, "commands.birthday.subcommands.set.args.date." + date))).queue();
+				JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.month.choices." + month),
+				JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.date.choices." + date))).queue();
 	}
 }
