@@ -10,8 +10,8 @@ public class BirthdayCommand implements ICommand
 	public static final String NAME_BIRTHDAY = "birthday";
 	public static final String SUBCOMMAND_SET = "set";
 	public static final String SUBCOMMAND_DELETE = "delete";
-	public static final String ARG_MONTH = "month";
-	public static final String ARG_DATE = "date";
+	public static final String OPTION_MONTH = "month";
+	public static final String OPTION_DATE = "date";
 
 	private final ICommand setSubcommand = new SetSubcommand();
 	private final ICommand deleteSubcommand = event ->
@@ -21,7 +21,7 @@ public class BirthdayCommand implements ICommand
 	public void commandProcess(SlashCommandInteractionEvent event)
 	{
 		//直接選擇並執行子指令
-		(SUBCOMMAND_SET.equals(event.getSubcommandName()) ? setSubcommand : deleteSubcommand).commandProcess(event);
+		(SUBCOMMAND_DELETE.equals(event.getSubcommandName()) ? deleteSubcommand : setSubcommand).commandProcess(event);
 	}
 
 	private static class SetSubcommand implements ICommand
@@ -30,8 +30,8 @@ public class BirthdayCommand implements ICommand
 		public void commandProcess(SlashCommandInteractionEvent event)
 		{
 			DiscordLocale locale = event.getUserLocale();
-			int month = event.getOption(ARG_MONTH, 1, OptionMapping::getAsInt); //月
-			int date = event.getOption(ARG_DATE, 1, OptionMapping::getAsInt); //日
+			int month = event.getOption(OPTION_MONTH, 1, OptionMapping::getAsInt); //月
+			int date = event.getOption(OPTION_DATE, 1, OptionMapping::getAsInt); //日
 
 			if (month < 1 || month > 12) //月份不在1 ~ 12的區間
 			{

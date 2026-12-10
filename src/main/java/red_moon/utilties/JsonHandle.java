@@ -48,7 +48,7 @@ public final class JsonHandle
 		return previousJson.optString(key, "").formatted(withs); //取得翻譯obj內的value 然後format
 	}
 
-	static Map<DiscordLocale, String> getLocalizations(String key)
+	static Map<DiscordLocale, String> getL10ns(String key)
 	{
 		Map<DiscordLocale, String> localizations = new EnumMap<>(DiscordLocale.class); //要回傳的map
 		for (Map.Entry<DiscordLocale, JSONObject> entry : translationEntries) //走訪所有語言
