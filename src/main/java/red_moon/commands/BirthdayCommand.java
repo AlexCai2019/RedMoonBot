@@ -12,11 +12,33 @@ public class BirthdayCommand implements ICommand
 {
 	public static final String NAME_BIRTHDAY = "birthday";
 	public static final String SUBCOMMAND_SET = "set";
+	public static final String SUBCOMMAND_GET = "get";
 	public static final String SUBCOMMAND_DELETE = "delete";
 	public static final String OPTION_MONTH = "month";
 	public static final String OPTION_DATE = "date";
 
 	private final ICommand setSubcommand = new SetSubcommand();
+	private final ICommand getSubcommand = event ->
+	{
+		event.deferReply().queue(); //因為要用db 所以延後回覆
+		DiscordLocale locale = event.getUserLocale();
+		LocalDate birthday = DatabaseHandle.readBirthday(event.getUser().getIdLong());
+		if (birthday == null) //沒設定
+		{
+			event.getHook()
+				.sendMessage(JsonHandle.translate(locale, "commands.birthday.subcommands.get.fail"))
+				.setEphemeral(true)
+				.queue();
+			return;
+		}
+
+		//有設定
+		String month = JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.month.choices." + birthday.getMonthValue());
+		String date = JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.date.choices." + birthday.getDayOfMonth());
+		event.getHook()
+			.sendMessage(JsonHandle.translate(locale, "commands.birthday.subcommands.get.success", month, date))
+			.queue();
+	};
 	private final ICommand deleteSubcommand = event ->
 	{
 		event.reply(JsonHandle.translate(event.getUserLocale(), "commands.birthday.subcommands.delete.success")).queue();
@@ -26,8 +48,13 @@ public class BirthdayCommand implements ICommand
 	@Override
 	public void commandProcess(SlashCommandInteractionEvent event)
 	{
-		//直接選擇並執行子指令
-		(SUBCOMMAND_DELETE.equals(event.getSubcommandName()) ? deleteSubcommand : setSubcommand).commandProcess(event);
+		//選擇並執行子指令
+		(switch (event.getSubcommandName())
+		{
+			case SUBCOMMAND_SET -> setSubcommand;
+			case SUBCOMMAND_GET -> getSubcommand;
+			case null, default -> deleteSubcommand;
+		}).commandProcess(event);
 	}
 
 	private static class SetSubcommand implements ICommand
