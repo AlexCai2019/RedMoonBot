@@ -35,4 +35,23 @@ public final class DatabaseHandle
 			logger.error("寫入users.birthday時發生問題！", e);
 		}
 	}
+
+	public static void memberEvent(long userID, boolean isJoin)
+	{
+		String sql = isJoin ?
+				"INSERT INTO users (user_id, in_guild) VALUES (?,TRUE) ON DUPLICATE KEY UPDATE in_guild=TRUE;" :
+				"UPDATE users SET in_guild=FALSE WHERE user_id=?;";
+
+		try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+		     PreparedStatement statement = connection.prepareStatement(sql))
+		{
+			statement.setLong(1, userID);
+
+			statement.executeUpdate(); //執行
+		}
+		catch (SQLException e)
+		{
+			logger.error("寫入users.in_guild時發生問題！", e);
+		}
+	}
 }
