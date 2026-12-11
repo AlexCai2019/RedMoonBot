@@ -5,6 +5,8 @@ import org.slf4j.LoggerFactory;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public final class DatabaseHandle
 {
@@ -18,6 +20,54 @@ public final class DatabaseHandle
 	private static final String URL = FileHandle.readConfig("db.url");
 	private static final String USER = FileHandle.readConfig("db.user");
 	private static final String PASSWORD = FileHandle.readConfig("db.password");
+
+	public static LocalDate readBirthday(long userID)
+	{
+		String sql = "SELECT birthday FROM users WHERE user_id=?;";
+
+		try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+		     PreparedStatement statement = connection.prepareStatement(sql))
+		{
+			statement.setLong(1, userID);
+			try (ResultSet result = statement.executeQuery())
+			{
+				if (result.next())
+				{
+					Date birthday = result.getDate(1);
+					if (birthday != null)
+						return birthday.toLocalDate();
+				}
+			}
+		}
+		catch (SQLException e)
+		{
+			logger.error("讀取birthday時發生問題！", e);
+		}
+		return null;
+	}
+
+	public static List<Long> readTodayBirthday(LocalDate date)
+	{
+		String sql = "SELECT user_id FROM users WHERE birthday=?;";
+		List<Long> todayBirthday = new ArrayList<>(); //所有今天生日的人
+
+		try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+		     PreparedStatement statement = connection.prepareStatement(sql))
+		{
+			statement.setDate(1, Date.valueOf(date)); //日期
+			try (ResultSet result = statement.executeQuery())
+			{
+				while (result.next()) //找出所有今天生日的人
+					todayBirthday.add(result.getLong(1));
+			}
+		}
+		catch (SQLException e)
+		{
+			logger.error("讀取users.birthday時發生問題！", e);
+		}
+
+		return todayBirthday;
+	}
 
 	public static void writeBirthday(long userID, LocalDate date)
 	{
