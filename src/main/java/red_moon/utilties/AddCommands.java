@@ -12,6 +12,7 @@ import net.dv8tion.jda.api.interactions.commands.build.SubcommandData;
 import red_moon.commands.BirthdayCommand;
 import red_moon.commands.ICommand;
 import red_moon.commands.MuteCommand;
+import red_moon.commands.QuoteCommand;
 
 public final class AddCommands
 {
@@ -107,6 +108,17 @@ public final class AddCommands
 						new OptionData(OptionType.STRING, MuteCommand.OPTION_REASON, "Reason of mute", false, false)
 							.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.reason.name"))
 							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.mute.options.reason.description"))),
+			Commands.slash(QuoteCommand.NAME_QUOTE, "Display content from a message link")
+					.setContexts(InteractionContextType.GUILD)
+					.setNameLocalizations(JsonHandle.getL10ns("commands.quote.name"))
+					.setDescriptionLocalizations(JsonHandle.getL10ns("commands.quote.description"))
+					.addOptions(
+						new OptionData(OptionType.STRING, QuoteCommand.OPTION_LINK, "The link of the message", true, false)
+							.setNameLocalizations(JsonHandle.getL10ns("commands.quote.options.link.name"))
+							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.quote.options.link.description")),
+						new OptionData(OptionType.BOOLEAN, QuoteCommand.OPTION_MENTION_AUTHOR, "Mention the message author or not", true, false)
+							.setNameLocalizations(JsonHandle.getL10ns("commands.quote.options.mention_author.name"))
+							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.quote.options.mention_author.description"))),
 
 			Commands.slash(ICommand.NAME_SHUTDOWN, "Shut down this bot")
 					.setDefaultPermissions(DefaultMemberPermissions.enabledFor(Permission.ADMINISTRATOR))

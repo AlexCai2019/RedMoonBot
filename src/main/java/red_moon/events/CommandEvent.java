@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import red_moon.commands.BirthdayCommand;
 import red_moon.commands.ICommand;
 import red_moon.commands.MuteCommand;
+import red_moon.commands.QuoteCommand;
 import red_moon.utilties.Constants;
 
 import java.util.HashMap;
@@ -17,13 +18,14 @@ public class CommandEvent extends ListenerAdapter
 {
 	private static final Logger logger = LoggerFactory.getLogger(CommandEvent.class);
 
-	private final Map<String, ICommand> commands = HashMap.newHashMap(4);
+	private final Map<String, ICommand> commands = HashMap.newHashMap(5);
 
 	public CommandEvent()
 	{
 		commands.put(BirthdayCommand.NAME_BIRTHDAY, new BirthdayCommand());
 		commands.put(ICommand.NAME_INVITE, event -> event.reply("https://discord.com/invite/xyWXQXDdjE").queue());
 		commands.put(MuteCommand.NAME_MUTE, new MuteCommand());
+		commands.put(QuoteCommand.NAME_QUOTE, new QuoteCommand());
 		commands.put(ICommand.NAME_SHUTDOWN, event ->
 		{
 			if (event.getUser().getIdLong() == Constants.AC_ID)

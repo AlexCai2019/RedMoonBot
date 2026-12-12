@@ -87,5 +87,17 @@
 	"commands.mute.fail.not_positive": "输入的时间必须是正数，但 %f 不是正数。",
 	"commands.mute.fail.too_long": "输入的时间不可超过 %d 天。",
 	"commands.mute.success.without_reason": "%s 被禁言了 %s %s，直到 <t:%d> 为止。",
-	"commands.mute.success.with_reason": "%s 被禁言了 %s %s，直到 <t:%d> 为止。\n理由：%s"
+	"commands.mute.success.with_reason": "%s 被禁言了 %s %s，直到 <t:%d> 为止。\n理由：%s",
+	"commands.quote.name": "引用",
+	"commands.quote.description": "显示信息链接里的内容",
+	"commands.quote.options.link.name": "链接",
+	"commands.quote.options.link.description": "信息的链接",
+	"commands.quote.options.mention_author.name": "提及发送者",
+	"commands.quote.options.mention_author.description": "是否要提及信息的发送者",
+	"commands.quote.fail.invalid_link": "`%s` 不是本服务器的讯息连结。",
+	"commands.quote.fail.no_guild": "找不到红月大兰教。",
+	"commands.quote.fail.no_channel": "找不到频道 <#%s>。",
+	"commands.quote.fail.no_message": "找不到信息 %s。",
+	"commands.quote.success.mention": "%s 提及了 %s。",
+	"commands.quote.success.jump_link": "跳至信息"
 }

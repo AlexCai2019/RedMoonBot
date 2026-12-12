@@ -87,5 +87,17 @@
 	"commands.mute.fail.not_positive": "輸入的時間必須是正數，但 %f 不是正數。",
 	"commands.mute.fail.too_long": "輸入的時間不可超過 %d 天。",
 	"commands.mute.success.without_reason": "%s 被禁言了 %s %s，直到 <t:%d> 為止。",
-	"commands.mute.success.with_reason": "%s 被禁言了 %s %s，直到 <t:%d> 為止。\n理由：%s"
+	"commands.mute.success.with_reason": "%s 被禁言了 %s %s，直到 <t:%d> 為止。\n理由：%s",
+	"commands.quote.name": "引用",
+	"commands.quote.description": "顯示訊息連結裡的內容",
+	"commands.quote.options.link.name": "連結",
+	"commands.quote.options.link.description": "訊息的連結",
+	"commands.quote.options.mention_author.name": "提及發送者",
+	"commands.quote.options.mention_author.description": "是否要提及訊息的發送者",
+	"commands.quote.fail.invalid_link": "`%s` 不是本伺服器的訊息連結。",
+	"commands.quote.fail.no_guild": "找不到紅月大蘭教。",
+	"commands.quote.fail.no_channel": "找不到頻道 <#%s>。",
+	"commands.quote.fail.no_message": "找不到訊息 %s。",
+	"commands.quote.success.mention": "%s 提及了 %s。",
+	"commands.quote.success.jump_link": "跳至訊息"
 }

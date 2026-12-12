@@ -87,5 +87,17 @@
 	"commands.mute.fail.not_positive": "Inputted duration must be positive, but %f isn't positive.",
 	"commands.mute.fail.too_long": "Can't input more that %d days.",
 	"commands.mute.success.without_reason": "%s was muted for %s %s, until <t:%d>.",
-	"commands.mute.success.with_reason": "%s was muted for %s %s, until <t:%d>.\nReason: %s"
+	"commands.mute.success.with_reason": "%s was muted for %s %s, until <t:%d>.\nReason: %s",
+	"commands.quote.name": "quote",
+	"commands.quote.description": "Display content from a message link",
+	"commands.quote.options.link.name": "link",
+	"commands.quote.options.link.description": "The link of the message",
+	"commands.quote.options.mention_author.name": "mention_author",
+	"commands.quote.options.mention_author.description": "Mention the message author or not",
+	"commands.quote.fail.invalid_link": "`%s` is not a message link from this server.",
+	"commands.quote.fail.no_guild": "Can't find Red Moon's server.",
+	"commands.quote.fail.no_channel": "Can't find channel <#%s>.",
+	"commands.quote.fail.no_message": "Can't find message %s.",
+	"commands.quote.success.mention": "%s mentioned %s.",
+	"commands.quote.success.jump_link": "Jump to message"
 }

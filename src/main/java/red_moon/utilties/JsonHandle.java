@@ -38,14 +38,14 @@ public final class JsonHandle
 	{
 		if (lang != previousLang) //使用者變了
 			previousJson = translation.getOrDefault(previousLang = lang, en_us); //更新cache
-		return previousJson.optString(key, ""); //取得翻譯obj內的value
+		return previousJson.optString(key, key); //取得翻譯obj內的value 找不到就回傳translation key
 	}
 
 	public static String translate(DiscordLocale lang, String key, Object... withs)
 	{
 		if (lang != previousLang) //使用者變了
 			previousJson = translation.getOrDefault(previousLang = lang, en_us); //更新cache
-		return previousJson.optString(key, "").formatted(withs); //取得翻譯obj內的value 然後format
+		return previousJson.optString(key, key).formatted(withs); //取得翻譯obj內的value 找不到就用translation key 然後format
 	}
 
 	static Map<DiscordLocale, String> getL10ns(String key)
