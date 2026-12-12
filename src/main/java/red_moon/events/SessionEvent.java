@@ -38,10 +38,10 @@ public class SessionEvent extends ListenerAdapter
 		}
 
 		JDA jda = event.getJDA();
-		ZoneId utc8 = ZoneId.of("UTC-8");
-		LocalDateTime now = LocalDateTime.now(utc8);
-		LocalDateTime start = now.withHour(0).withMinute(0).withSecond(0).plusDays(1); //每天執行一次
-		everyDay = executorService.scheduleAtFixedRate(() ->
+		ZoneId utc8 = ZoneId.of("UTC-8"); //時區
+		LocalDateTime now = LocalDateTime.now(utc8); //現在
+		LocalDateTime start = now.withHour(0).withMinute(0).withSecond(0).plusDays(1); //明天凌晨12點
+		everyDay = executorService.scheduleAtFixedRate(() -> //每天執行一次
 		{
 			LocalDate today = LocalDate.now(utc8);
 			List<Long> birthdayMembersID = DatabaseHandle.readTodayBirthday(LocalDate.of(2000, today.getMonthValue(), today.getDayOfMonth())); //今天生日的成員們的ID
@@ -54,6 +54,7 @@ public class SessionEvent extends ListenerAdapter
 
 			for (long birthdayMemberID : birthdayMembersID)
 				lobbyChannel.sendMessage("今天是 <@" + Long.toUnsignedString(birthdayMemberID, 10) + "> 的生日！").queue();
+			lobbyChannel.sendMessage("生日快樂！").queueAfter(5, TimeUnit.SECONDS);
 		}, Duration.between(now, start).getSeconds(), 60 * 60 * 24, TimeUnit.SECONDS); //從明天開始
 
 		logger.info("online");

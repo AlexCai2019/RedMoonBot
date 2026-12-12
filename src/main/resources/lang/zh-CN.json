@@ -56,7 +56,7 @@
 	"commands.birthday.subcommands.set.success": "你将生日设置为 %s%s。",
 	"commands.birthday.subcommands.get.name": "获得",
 	"commands.birthday.subcommands.get.description": "获得你设置的生日",
-	"commands.birthday.subcommands.get.success": "你的生日是 %s%s",
+	"commands.birthday.subcommands.get.success": "你的生日是 %s%s。",
 	"commands.birthday.subcommands.get.fail": "你尚未设置生日。",
 	"commands.birthday.subcommands.delete.name": "删除",
 	"commands.birthday.subcommands.delete.description": "删除你设置的生日",
