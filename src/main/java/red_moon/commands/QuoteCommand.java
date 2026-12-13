@@ -28,8 +28,8 @@ public class QuoteCommand implements ICommand
 	public static final String OPTION_LINK = "link";
 	public static final String OPTION_MENTION_AUTHOR = "mention_author";
 
-	private final Pattern ordinaryPattern = Pattern.compile("https://discord\\.com/channels/(" + Constants.RED_MOON_SERVER_ID + "/\\d+/\\d+)");
-	private final Pattern canaryPattern = Pattern.compile("https://canary\\.discord\\.com/channels/(" + Constants.RED_MOON_SERVER_ID + "/\\d+/\\d+)");
+	private final Pattern ordinaryPattern = Pattern.compile("https://discord\\.com/channels/" + Constants.RED_MOON_SERVER_ID + "/(\\d+/\\d+)");
+	private final Pattern canaryPattern = Pattern.compile("https://canary\\.discord\\.com/channels/" + Constants.RED_MOON_SERVER_ID + "/(\\d+/\\d+)");
 
 	@Override
 	public void commandProcess(SlashCommandInteractionEvent event)
@@ -76,6 +76,7 @@ public class QuoteCommand implements ICommand
 			return;
 		}
 
+		event.deferReply().queue(); //延後回覆
 		//從頻道中取得訊息 注意ID是String 與慣例的long不同
 		linkChannel.retrieveMessageById(numbersInLink[1]).queue(message ->
 		{
@@ -90,7 +91,7 @@ public class QuoteCommand implements ICommand
 
 			//加上跳到訊息的按鈕
 			messageAction.addComponents(ActionRow.of(Button.link(message.getJumpUrl(), JsonHandle.translate(locale, "commands.quote.success.jump_link")))).queue();
-		}, new ErrorHandler().handle(ErrorResponse.UNKNOWN_MESSAGE, _ -> event.reply(JsonHandle.translate(locale, "commands.quote.fail.no_message", link)).setEphemeral(true).queue()));
+		}, new ErrorHandler().handle(ErrorResponse.UNKNOWN_MESSAGE, _ -> event.getHook().sendMessage(JsonHandle.translate(locale, "commands.quote.fail.no_message", link)).setEphemeral(true).queue()));
 	}
 
 	private List<MessageEmbed> quoteMessage(Message message)

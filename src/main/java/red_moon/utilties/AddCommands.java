@@ -116,7 +116,7 @@ public final class AddCommands
 						new OptionData(OptionType.STRING, QuoteCommand.OPTION_LINK, "The link of the message", true, false)
 							.setNameLocalizations(JsonHandle.getL10ns("commands.quote.options.link.name"))
 							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.quote.options.link.description")),
-						new OptionData(OptionType.BOOLEAN, QuoteCommand.OPTION_MENTION_AUTHOR, "Mention the message author or not", true, false)
+						new OptionData(OptionType.BOOLEAN, QuoteCommand.OPTION_MENTION_AUTHOR, "Mention the message author or not", false, false)
 							.setNameLocalizations(JsonHandle.getL10ns("commands.quote.options.mention_author.name"))
 							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.quote.options.mention_author.description"))),
 
