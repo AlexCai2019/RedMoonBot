@@ -99,5 +99,7 @@
 	"commands.slash.quote.fail.no_channel": "Can't find channel <#%s>.",
 	"commands.slash.quote.fail.no_message": "Can't find message %s.",
 	"commands.slash.quote.success.mention": "%s mentioned %s.",
-	"commands.slash.quote.success.jump_link": "Jump to message"
+	"commands.slash.quote.success.jump_link": "Jump to message",
+	"commands.message.quote.name": "Quote",
+	"commands.message.quote.success.jump_link": "Jump to message"
 }

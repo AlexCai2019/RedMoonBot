@@ -10,10 +10,12 @@ import net.dv8tion.jda.api.interactions.commands.Command;
 import net.dv8tion.jda.api.interactions.commands.build.OptionData;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import red_moon.commands.slash.BirthdayCommand;
-import red_moon.commands.slash.ICommand;
-import red_moon.commands.slash.MuteCommand;
-import red_moon.commands.slash.QuoteCommand;
+import red_moon.commands.message.IMessageCommand;
+import red_moon.commands.message.QuoteMessageCommand;
+import red_moon.commands.slash.BirthdaySlashCommand;
+import red_moon.commands.slash.ISlashCommand;
+import red_moon.commands.slash.MuteSlashCommand;
+import red_moon.commands.slash.QuoteSlashCommand;
 import red_moon.utilties.Constants;
 
 import java.util.ArrayList;
@@ -25,21 +27,24 @@ public class CommandEvent extends ListenerAdapter
 {
 	private static final Logger logger = LoggerFactory.getLogger(CommandEvent.class);
 
-	private final Map<String, ICommand> slashCommands = HashMap.newHashMap(5);
+	private final Map<String, ISlashCommand> slashCommands = HashMap.newHashMap(5);
+	private final Map<String, IMessageCommand> messageCommands = HashMap.newHashMap(2);
 
 	public CommandEvent()
 	{
-		slashCommands.put(BirthdayCommand.NAME_BIRTHDAY, new BirthdayCommand());
-		slashCommands.put(ICommand.NAME_INVITE, event -> event.reply("https://discord.com/invite/xyWXQXDdjE").queue());
-		slashCommands.put(MuteCommand.NAME_MUTE, new MuteCommand());
-		slashCommands.put(QuoteCommand.NAME_QUOTE, new QuoteCommand());
-		slashCommands.put(ICommand.NAME_SHUTDOWN, event ->
+		slashCommands.put(BirthdaySlashCommand.NAME_BIRTHDAY, new BirthdaySlashCommand());
+		slashCommands.put(ISlashCommand.NAME_INVITE, event -> event.reply("https://discord.com/invite/xyWXQXDdjE").queue());
+		slashCommands.put(MuteSlashCommand.NAME_MUTE, new MuteSlashCommand());
+		slashCommands.put(QuoteSlashCommand.NAME_QUOTE, new QuoteSlashCommand());
+		slashCommands.put(ISlashCommand.NAME_SHUTDOWN, event ->
 		{
 			if (event.getUser().getIdLong() == Constants.AC_ID)
 				event.reply("Bye").queue(hook -> hook.getJDA().shutdown());
 			else
 				event.reply("You can't do this!").setEphemeral(true).queue();
 		});
+
+		messageCommands.put(QuoteMessageCommand.NAME_QUOTE, new QuoteMessageCommand());
 	}
 
 	@Override
@@ -61,6 +66,17 @@ public class CommandEvent extends ListenerAdapter
 	@Override
 	public void onMessageContextInteraction(MessageContextInteractionEvent event)
 	{
+		String commandName = event.getName();
+		try
+		{
+			messageCommands.getOrDefault(commandName, _ -> {}).commandProcess(event);
+		}
+		catch (Exception e)
+		{
+			logger.error("exception at message command", e);
+		}
+		User user = event.getUser();
+		logger.info("{}({}) [{}]", user.getName(), user.getId(), commandName);
 	}
 
 	private final List<Command.Choice> thirtyOne = List.of(
@@ -81,11 +97,11 @@ public class CommandEvent extends ListenerAdapter
 	@Override
 	public void onCommandAutoCompleteInteraction(CommandAutoCompleteInteractionEvent event)
 	{
-		if (!BirthdayCommand.NAME_BIRTHDAY.equals(event.getName())) //birthday
+		if (!BirthdaySlashCommand.NAME_BIRTHDAY.equals(event.getName())) //birthday
 			return;
 
 		AutoCompleteQuery focusedOption = event.getFocusedOption();
-		if (!BirthdayCommand.OPTION_DATE.equals(focusedOption.getName())) //必須要是birthday date
+		if (!BirthdaySlashCommand.OPTION_DATE.equals(focusedOption.getName())) //必須要是birthday date
 			return;
 		String optionValue = focusedOption.getValue();
 		if (optionValue.isBlank()) //代表沒有填值

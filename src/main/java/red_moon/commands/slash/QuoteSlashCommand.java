@@ -18,7 +18,7 @@ import red_moon.utilties.JsonHandle;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class QuoteCommand implements ICommand, IQuotable
+public class QuoteSlashCommand implements ISlashCommand, IQuotable
 {
 	public static final String NAME_QUOTE = "quote";
 	public static final String OPTION_LINK = "link";

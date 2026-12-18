@@ -11,9 +11,9 @@ import red_moon.utilties.JsonHandle;
 
 import java.time.Duration;
 
-public class MuteCommand implements ICommand
+public class MuteSlashCommand implements ISlashCommand
 {
-	private static final Logger logger = LoggerFactory.getLogger(MuteCommand.class);
+	private static final Logger logger = LoggerFactory.getLogger(MuteSlashCommand.class);
 
 	public static final String NAME_MUTE = "mute";
 	public static final String OPTION_TARGET = "target";

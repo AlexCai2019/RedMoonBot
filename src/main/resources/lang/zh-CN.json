@@ -99,5 +99,7 @@
 	"commands.slash.quote.fail.no_channel": "找不到频道 <#%s>。",
 	"commands.slash.quote.fail.no_message": "找不到信息 %s。",
 	"commands.slash.quote.success.mention": "%s 提及了 %s。",
-	"commands.slash.quote.success.jump_link": "跳至信息"
+	"commands.slash.quote.success.jump_link": "跳至信息",
+	"commands.message.quote.name": "引用",
+	"commands.message.quote.success.jump_link": "跳至信息"
 }

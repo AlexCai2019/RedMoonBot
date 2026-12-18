@@ -8,7 +8,7 @@ import red_moon.utilties.JsonHandle;
 
 import java.time.LocalDate;
 
-public class BirthdayCommand implements ICommand
+public class BirthdaySlashCommand implements ISlashCommand
 {
 	public static final String NAME_BIRTHDAY = "birthday";
 	public static final String SUBCOMMAND_SET = "set";
@@ -17,8 +17,8 @@ public class BirthdayCommand implements ICommand
 	public static final String OPTION_MONTH = "month";
 	public static final String OPTION_DATE = "date";
 
-	private final ICommand setSubcommand = new SetSubcommand();
-	private final ICommand getSubcommand = event ->
+	private final ISlashCommand setSubcommand = new SetSubcommand();
+	private final ISlashCommand getSubcommand = event ->
 	{
 		event.deferReply().queue(); //因為要用db 所以延後回覆
 		DiscordLocale locale = event.getUserLocale();
@@ -39,7 +39,7 @@ public class BirthdayCommand implements ICommand
 			.sendMessage(JsonHandle.translate(locale, "commands.slash.birthday.subcommands.get.success", month, date))
 			.queue();
 	};
-	private final ICommand deleteSubcommand = event ->
+	private final ISlashCommand deleteSubcommand = event ->
 	{
 		event.reply(JsonHandle.translate(event.getUserLocale(), "commands.slash.birthday.subcommands.delete.success")).queue();
 		DatabaseHandle.writeBirthday(event.getUser().getIdLong(), null); //讓資料庫忘記它
@@ -57,7 +57,7 @@ public class BirthdayCommand implements ICommand
 		}).commandProcess(event);
 	}
 
-	private static class SetSubcommand implements ICommand
+	private static class SetSubcommand implements ISlashCommand
 	{
 		@Override
 		public void commandProcess(SlashCommandInteractionEvent event)
