@@ -1,4 +1,4 @@
-package red_moon.commands;
+package red_moon.commands.slash;
 
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.entities.Member;
@@ -38,19 +38,19 @@ public class MuteCommand implements ICommand
 		Member target = event.getOption(OPTION_TARGET, OptionMapping::getAsMember); //要被禁言的目標
 		if (target == null) //找不到要被禁言的成員
 		{
-			event.reply(JsonHandle.translate(locale, "commands.mute.fail.no_member")).setEphemeral(true).queue();
+			event.reply(JsonHandle.translate(locale, "commands.slash.mute.fail.no_member")).setEphemeral(true).queue();
 			return;
 		}
 
 		String mention = target.getAsMention();
 		if (target.hasPermission(Permission.MODERATE_MEMBERS)) //無法禁言同樣有禁言權限的人
 		{
-			event.reply(JsonHandle.translate(locale, "commands.mute.fail.same_level", mention)).setEphemeral(true).queue();
+			event.reply(JsonHandle.translate(locale, "commands.slash.mute.fail.same_level", mention)).setEphemeral(true).queue();
 			return;
 		}
 		if (target.isTimedOut()) //已經被禁言了
 		{
-			event.reply(JsonHandle.translate(locale, "commands.mute.fail.already_muted", mention)).setEphemeral(true).queue();
+			event.reply(JsonHandle.translate(locale, "commands.slash.mute.fail.already_muted", mention)).setEphemeral(true).queue();
 			return;
 		}
 
@@ -72,24 +72,24 @@ public class MuteCommand implements ICommand
 
 		if (durationMillis <= 0) //不能負時間
 		{
-			event.reply(JsonHandle.translate(locale, "commands.mute.fail.not_positive", duration)).setEphemeral(true).queue();
+			event.reply(JsonHandle.translate(locale, "commands.slash.mute.fail.not_positive", duration)).setEphemeral(true).queue();
 			return;
 		}
 
 		if (durationMillis > MAX_TIME_OUT_LENGTH_MILLIS) //不能禁言超過28天
 		{
-			event.reply(JsonHandle.translate(locale, "commands.mute.fail.too_long", Member.MAX_TIME_OUT_LENGTH)).setEphemeral(true).queue();
+			event.reply(JsonHandle.translate(locale, "commands.slash.mute.fail.too_long", Member.MAX_TIME_OUT_LENGTH)).setEphemeral(true).queue();
 			return;
 		}
 
-		String unitTranslation = JsonHandle.translate(locale, "commands.mute.options.unit.options." + unit);
+		String unitTranslation = JsonHandle.translate(locale, "commands.slash.mute.options.unit.options." + unit);
 		long unmuteUnixTime = (System.currentTimeMillis() + durationMillis) / 1000; //毫秒轉成秒
 
 		String reason = event.getOption(OPTION_REASON, OptionMapping::getAsString); //理由
 		if (reason == null) //沒有理由
-			event.reply(JsonHandle.translate(locale, "commands.mute.success.without_reason", mention, duration, unitTranslation, unmuteUnixTime)).queue();
+			event.reply(JsonHandle.translate(locale, "commands.slash.mute.success.without_reason", mention, duration, unitTranslation, unmuteUnixTime)).queue();
 		else //有理由
-			event.reply(JsonHandle.translate(locale, "commands.mute.success.with_reason", mention, duration, unitTranslation, unmuteUnixTime, reason)).queue();
+			event.reply(JsonHandle.translate(locale, "commands.slash.mute.success.with_reason", mention, duration, unitTranslation, unmuteUnixTime, reason)).queue();
 
 		target.timeoutFor(Duration.ofMillis(durationMillis)).reason(reason).queue(); //執行禁言
 

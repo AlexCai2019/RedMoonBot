@@ -1,4 +1,4 @@
-package red_moon.commands;
+package red_moon.commands.slash;
 
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.interactions.DiscordLocale;
@@ -26,22 +26,22 @@ public class BirthdayCommand implements ICommand
 		if (birthday == null) //沒設定
 		{
 			event.getHook()
-				.sendMessage(JsonHandle.translate(locale, "commands.birthday.subcommands.get.fail"))
+				.sendMessage(JsonHandle.translate(locale, "commands.slash.birthday.subcommands.get.fail"))
 				.setEphemeral(true)
 				.queue();
 			return;
 		}
 
 		//有設定
-		String month = JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.month.choices." + birthday.getMonthValue());
-		String date = JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.date.choices." + birthday.getDayOfMonth());
+		String month = JsonHandle.translate(locale, "commands.slash.birthday.subcommands.set.options.month.choices." + birthday.getMonthValue());
+		String date = JsonHandle.translate(locale, "commands.slash.birthday.subcommands.set.options.date.choices." + birthday.getDayOfMonth());
 		event.getHook()
-			.sendMessage(JsonHandle.translate(locale, "commands.birthday.subcommands.get.success", month, date))
+			.sendMessage(JsonHandle.translate(locale, "commands.slash.birthday.subcommands.get.success", month, date))
 			.queue();
 	};
 	private final ICommand deleteSubcommand = event ->
 	{
-		event.reply(JsonHandle.translate(event.getUserLocale(), "commands.birthday.subcommands.delete.success")).queue();
+		event.reply(JsonHandle.translate(event.getUserLocale(), "commands.slash.birthday.subcommands.delete.success")).queue();
 		DatabaseHandle.writeBirthday(event.getUser().getIdLong(), null); //讓資料庫忘記它
 	};
 
@@ -68,13 +68,13 @@ public class BirthdayCommand implements ICommand
 
 			if (month < 1 || month > 12) //月份不在1 ~ 12的區間
 			{
-				event.reply(JsonHandle.translate(locale, "commands.birthday.subcommands.set.fail.wrong_month", month)).setEphemeral(true).queue();
+				event.reply(JsonHandle.translate(locale, "commands.slash.birthday.subcommands.set.fail.wrong_month", month)).setEphemeral(true).queue();
 				return;
 			}
 
 			if (date < 1 || date > 31) //日期不在1 ~ 31的區間
 			{
-				event.reply(JsonHandle.translate(locale, "commands.birthday.subcommands.set.fail.wrong_date", date)).setEphemeral(true).queue();
+				event.reply(JsonHandle.translate(locale, "commands.slash.birthday.subcommands.set.fail.wrong_date", date)).setEphemeral(true).queue();
 				return;
 			}
 
@@ -87,16 +87,16 @@ public class BirthdayCommand implements ICommand
 				default -> false; //因為前面已經檢查過31了 所以大月是不會錯的
 			})
 			{
-				event.reply(JsonHandle.translate(locale, "commands.birthday.subcommands.set.fail.wrong_date_in_month",
-						JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.month.choices." + month),
-						JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.date.choices." + date))).setEphemeral(true).queue();
+				event.reply(JsonHandle.translate(locale, "commands.slash.birthday.subcommands.set.fail.wrong_date_in_month",
+						JsonHandle.translate(locale, "commands.slash.birthday.subcommands.set.options.month.choices." + month),
+						JsonHandle.translate(locale, "commands.slash.birthday.subcommands.set.options.date.choices." + date))).setEphemeral(true).queue();
 				return;
 			}
 
 			//成功
-			event.reply(JsonHandle.translate(locale, "commands.birthday.subcommands.set.success",
-					JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.month.choices." + month),
-					JsonHandle.translate(locale, "commands.birthday.subcommands.set.options.date.choices." + date))).queue();
+			event.reply(JsonHandle.translate(locale, "commands.slash.birthday.subcommands.set.success",
+					JsonHandle.translate(locale, "commands.slash.birthday.subcommands.set.options.month.choices." + month),
+					JsonHandle.translate(locale, "commands.slash.birthday.subcommands.set.options.date.choices." + date))).queue();
 			DatabaseHandle.writeBirthday(event.getUser().getIdLong(), LocalDate.of(2000, month, date)); //讓資料庫記得它 年份固定為2000 這樣可以處理2/29
 		}
 	}

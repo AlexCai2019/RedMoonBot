@@ -2,6 +2,7 @@ package red_moon.events;
 
 import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.events.interaction.command.CommandAutoCompleteInteractionEvent;
+import net.dv8tion.jda.api.events.interaction.command.MessageContextInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import net.dv8tion.jda.api.interactions.AutoCompleteQuery;
@@ -9,10 +10,10 @@ import net.dv8tion.jda.api.interactions.commands.Command;
 import net.dv8tion.jda.api.interactions.commands.build.OptionData;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import red_moon.commands.BirthdayCommand;
-import red_moon.commands.ICommand;
-import red_moon.commands.MuteCommand;
-import red_moon.commands.QuoteCommand;
+import red_moon.commands.slash.BirthdayCommand;
+import red_moon.commands.slash.ICommand;
+import red_moon.commands.slash.MuteCommand;
+import red_moon.commands.slash.QuoteCommand;
 import red_moon.utilties.Constants;
 
 import java.util.ArrayList;
@@ -55,6 +56,11 @@ public class CommandEvent extends ListenerAdapter
 		}
 		User user = event.getUser();
 		logger.info("{}({}) /{} {} {}", user.getName(), user.getId(), commandName, event.getSubcommandName(), event.getOptions());
+	}
+
+	@Override
+	public void onMessageContextInteraction(MessageContextInteractionEvent event)
+	{
 	}
 
 	private final List<Command.Choice> thirtyOne = List.of(

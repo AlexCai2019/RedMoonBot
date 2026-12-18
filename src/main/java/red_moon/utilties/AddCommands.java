@@ -9,10 +9,10 @@ import net.dv8tion.jda.api.interactions.commands.build.CommandData;
 import net.dv8tion.jda.api.interactions.commands.build.Commands;
 import net.dv8tion.jda.api.interactions.commands.build.OptionData;
 import net.dv8tion.jda.api.interactions.commands.build.SubcommandData;
-import red_moon.commands.BirthdayCommand;
-import red_moon.commands.ICommand;
-import red_moon.commands.MuteCommand;
-import red_moon.commands.QuoteCommand;
+import red_moon.commands.slash.BirthdayCommand;
+import red_moon.commands.slash.ICommand;
+import red_moon.commands.slash.MuteCommand;
+import red_moon.commands.slash.QuoteCommand;
 
 public final class AddCommands
 {
@@ -26,99 +26,99 @@ public final class AddCommands
 		return new CommandData[]
 		{
 			Commands.slash(BirthdayCommand.NAME_BIRTHDAY, "Make bot remember your birthday")
-					.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.name"))
-					.setDescriptionLocalizations(JsonHandle.getL10ns("commands.birthday.description"))
+					.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.name"))
+					.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.birthday.description"))
 					.addSubcommands(
 						new SubcommandData(BirthdayCommand.SUBCOMMAND_SET, "Set your birthday")
-							.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.name"))
-							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.description"))
+							.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.name"))
+							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.description"))
 							.addOptions(
 								new OptionData(OptionType.INTEGER, BirthdayCommand.OPTION_MONTH, "Your birth month", true, false)
-									.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.name"))
-									.setDescriptionLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.description"))
+									.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.name"))
+									.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.description"))
 										.addChoices(
 											new Command.Choice("January", 1L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.1")),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.1")),
 											new Command.Choice("February", 2L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.2")),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.2")),
 											new Command.Choice("March", 3L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.3")),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.3")),
 											new Command.Choice("April", 4L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.4")),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.4")),
 											new Command.Choice("May", 5L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.5")),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.5")),
 											new Command.Choice("June", 6L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.6")),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.6")),
 											new Command.Choice("July", 7L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.7")),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.7")),
 											new Command.Choice("August", 8L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.8")),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.8")),
 											new Command.Choice("September", 9L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.9")),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.9")),
 											new Command.Choice("October", 10L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.10")),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.10")),
 											new Command.Choice("November", 11L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.11")),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.11")),
 											new Command.Choice("December", 12L)
-												.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.month.choices.12"))),
+												.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.month.choices.12"))),
 								new OptionData(OptionType.INTEGER, BirthdayCommand.OPTION_DATE, "Your birth date", true, true)
-									.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.date.name"))
-									.setDescriptionLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.set.options.date.description"))),
+									.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.date.name"))
+									.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.set.options.date.description"))),
 					new SubcommandData(BirthdayCommand.SUBCOMMAND_GET, "Get the birthday you set")
-						.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.get.name"))
-						.setDescriptionLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.get.description")),
+						.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.get.name"))
+						.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.get.description")),
 					new SubcommandData(BirthdayCommand.SUBCOMMAND_DELETE, "Delete the birthday you set")
-						.setNameLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.delete.name"))
-						.setDescriptionLocalizations(JsonHandle.getL10ns("commands.birthday.subcommands.delete.description"))),
+						.setNameLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.delete.name"))
+						.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.birthday.subcommands.delete.description"))),
 			Commands.slash(ICommand.NAME_INVITE, "Discord server invite link")
-					.setNameLocalizations(JsonHandle.getL10ns("commands.invite.name"))
-					.setDescriptionLocalizations(JsonHandle.getL10ns("commands.invite.description")),
+					.setNameLocalizations(JsonHandle.getL10ns("commands.slash.invite.name"))
+					.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.invite.description")),
 			Commands.slash(MuteCommand.NAME_MUTE, "Mute a member") //禁言
 					.setDefaultPermissions(DefaultMemberPermissions.enabledFor(Permission.MODERATE_MEMBERS))
 					.setContexts(InteractionContextType.GUILD)
-					.setNameLocalizations(JsonHandle.getL10ns("commands.mute.name"))
-					.setDescriptionLocalizations(JsonHandle.getL10ns("commands.mute.description"))
+					.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.name"))
+					.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.mute.description"))
 					.addOptions(
 						new OptionData(OptionType.USER, MuteCommand.OPTION_TARGET, "Target member that is going to be muted", true, false)
-							.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.target.name"))
-							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.mute.options.target.description")),
+							.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.target.name"))
+							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.target.description")),
 						new OptionData(OptionType.NUMBER, MuteCommand.OPTION_DURATION, "Duration of the mute penalty", true, false)
-							.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.duration.name"))
-							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.mute.options.duration.description")),
+							.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.duration.name"))
+							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.duration.description")),
 						new OptionData(OptionType.STRING, MuteCommand.OPTION_UNIT, "The time unit of the duration", true, false)
-							.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.unit.name"))
-							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.mute.options.unit.description"))
+							.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.unit.name"))
+							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.unit.description"))
 							.addChoices(
 								new Command.Choice("millisecond", "millisecond")
-									.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.unit.choices.millisecond")),
+									.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.unit.choices.millisecond")),
 								new Command.Choice("second", "second")
-									.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.unit.choices.second")),
+									.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.unit.choices.second")),
 								new Command.Choice("minute", "minute")
-									.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.unit.choices.minute")),
+									.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.unit.choices.minute")),
 								new Command.Choice("quarter", "quarter")
-									.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.unit.choices.quarter")),
+									.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.unit.choices.quarter")),
 								new Command.Choice("hour", "hour")
-									.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.unit.choices.hour")),
+									.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.unit.choices.hour")),
 								new Command.Choice("double hour", "double_hour")
-									.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.unit.choices.double_hour")),
+									.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.unit.choices.double_hour")),
 								new Command.Choice("day", "day")
-									.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.unit.choices.day")),
+									.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.unit.choices.day")),
 								new Command.Choice("week", "week")
-									.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.unit.choices.week"))),
+									.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.unit.choices.week"))),
 						new OptionData(OptionType.STRING, MuteCommand.OPTION_REASON, "Reason of mute", false, false)
-							.setNameLocalizations(JsonHandle.getL10ns("commands.mute.options.reason.name"))
-							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.mute.options.reason.description"))),
+							.setNameLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.reason.name"))
+							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.mute.options.reason.description"))),
 			Commands.slash(QuoteCommand.NAME_QUOTE, "Display content from a message link")
 					.setContexts(InteractionContextType.GUILD)
-					.setNameLocalizations(JsonHandle.getL10ns("commands.quote.name"))
-					.setDescriptionLocalizations(JsonHandle.getL10ns("commands.quote.description"))
+					.setNameLocalizations(JsonHandle.getL10ns("commands.slash.quote.name"))
+					.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.quote.description"))
 					.addOptions(
 						new OptionData(OptionType.STRING, QuoteCommand.OPTION_LINK, "The link of the message", true, false)
-							.setNameLocalizations(JsonHandle.getL10ns("commands.quote.options.link.name"))
-							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.quote.options.link.description")),
+							.setNameLocalizations(JsonHandle.getL10ns("commands.slash.quote.options.link.name"))
+							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.quote.options.link.description")),
 						new OptionData(OptionType.BOOLEAN, QuoteCommand.OPTION_MENTION_AUTHOR, "Mention the message author or not", false, false)
-							.setNameLocalizations(JsonHandle.getL10ns("commands.quote.options.mention_author.name"))
-							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.quote.options.mention_author.description"))),
+							.setNameLocalizations(JsonHandle.getL10ns("commands.slash.quote.options.mention_author.name"))
+							.setDescriptionLocalizations(JsonHandle.getL10ns("commands.slash.quote.options.mention_author.description"))),
 
 			Commands.slash(ICommand.NAME_SHUTDOWN, "Shut down this bot")
 					.setDefaultPermissions(DefaultMemberPermissions.enabledFor(Permission.ADMINISTRATOR))

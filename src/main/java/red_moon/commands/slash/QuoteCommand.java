@@ -1,4 +1,4 @@
-package red_moon.commands;
+package red_moon.commands.slash;
 
 import net.dv8tion.jda.api.components.actionrow.ActionRow;
 import net.dv8tion.jda.api.components.buttons.Button;
@@ -41,7 +41,7 @@ public class QuoteCommand implements ICommand, IQuotable
 			successMatcher = canaryMatcher;
 		else
 		{
-			event.reply(JsonHandle.translate(locale, "commands.quote.fail.invalid_link", link)).setEphemeral(true).queue();
+			event.reply(JsonHandle.translate(locale, "commands.slash.quote.fail.invalid_link", link)).setEphemeral(true).queue();
 			return;
 		}
 
@@ -54,7 +54,7 @@ public class QuoteCommand implements ICommand, IQuotable
 			redMoonServer = guild; //直接就是
 		if (redMoonServer == null) //找不到群組
 		{
-			event.reply(JsonHandle.translate(locale, "commands.quote.fail.no_guild")).setEphemeral(true).queue();
+			event.reply(JsonHandle.translate(locale, "commands.slash.quote.fail.no_guild")).setEphemeral(true).queue();
 			return;
 		}
 
@@ -68,7 +68,7 @@ public class QuoteCommand implements ICommand, IQuotable
 		GuildMessageChannel linkChannel = redMoonServer.getChannelById(GuildMessageChannel.class, numbersInLink[0]);
 		if (linkChannel == null) //找不到訊息內的頻道
 		{
-			event.reply(JsonHandle.translate(locale, "commands.quote.fail.no_channel", numbersInLink[0])).setEphemeral(true).queue();
+			event.reply(JsonHandle.translate(locale, "commands.slash.quote.fail.no_channel", numbersInLink[0])).setEphemeral(true).queue();
 			return;
 		}
 
@@ -80,13 +80,13 @@ public class QuoteCommand implements ICommand, IQuotable
 			WebhookMessageCreateAction<Message> messageAction;
 			if (event.getOption(OPTION_MENTION_AUTHOR, Boolean.FALSE, OptionMapping::getAsBoolean)) //要tag訊息作者
 				messageAction = event.getHook()
-						.sendMessage(JsonHandle.translate(locale, "commands.quote.success.mention", event.getUser().getEffectiveName(), message.getAuthor().getAsMention()))
+						.sendMessage(JsonHandle.translate(locale, "commands.slash.quote.success.mention", event.getUser().getEffectiveName(), message.getAuthor().getAsMention()))
 						.addEmbeds(quoteMessage(message));
 			else
 				messageAction = event.getHook().sendMessageEmbeds(quoteMessage(message));
 
 			//加上跳到訊息的按鈕
-			messageAction.addComponents(ActionRow.of(Button.link(message.getJumpUrl(), JsonHandle.translate(locale, "commands.quote.success.jump_link")))).queue();
-		}, new ErrorHandler().handle(ErrorResponse.UNKNOWN_MESSAGE, _ -> event.getHook().sendMessage(JsonHandle.translate(locale, "commands.quote.fail.no_message", link)).setEphemeral(true).queue()));
+			messageAction.addComponents(ActionRow.of(Button.link(message.getJumpUrl(), JsonHandle.translate(locale, "commands.slash.quote.success.jump_link")))).queue();
+		}, new ErrorHandler().handle(ErrorResponse.UNKNOWN_MESSAGE, _ -> event.getHook().sendMessage(JsonHandle.translate(locale, "commands.slash.quote.fail.no_message", link)).setEphemeral(true).queue()));
 	}
 }

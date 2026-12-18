@@ -1,4 +1,4 @@
-package red_moon.commands;
+package red_moon.commands.slash;
 
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 
